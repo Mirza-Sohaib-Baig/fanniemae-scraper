@@ -1,0 +1,170 @@
+[MASTER]
+# Use multiple processes to speed up Pylint
+jobs=1
+
+# Minimum Python version
+py-version=3.10
+
+# Allow loading of arbitrary C extensions
+unsafe-load-any-extension=no
+
+# Specify a score threshold to be exceeded before program exits with error
+fail-under=8.0
+
+[MESSAGES CONTROL]
+# Disable messages that are not relevant for modern Python
+disable=missing-module-docstring,
+        missing-class-docstring,
+        missing-function-docstring,
+        too-few-public-methods,
+        too-many-arguments,
+        too-many-locals,
+        too-many-branches,
+        too-many-statements,
+        too-many-instance-attributes,
+        too-many-public-methods,
+        too-many-return-statements,
+        too-many-boolean-expressions,
+        import-outside-toplevel,
+        global-statement,
+        invalid-name,
+        line-too-long,
+        trailing-whitespace,
+        missing-final-newline
+
+# Enable useful checks
+enable=unused-import,
+       unused-variable,
+       unused-argument,
+       redefined-outer-name,
+       undefined-variable,
+       no-name-in-module,
+       import-error,
+       no-member,
+       not-callable,
+       assignment-from-no-return,
+       broad-except,
+       bare-except,
+       broad-exception-caught
+
+[FORMAT]
+# Maximum number of characters on a single line
+max-line-length=120
+
+# String used as indentation unit
+indent-string='    '
+
+# Number of spaces of indent required inside a hanging or continued line
+indent-after-paren=4
+
+# Maximum number of lines in a module
+max-module-lines=2000
+
+[BASIC]
+# Naming styles
+function-naming-style=snake_case
+variable-naming-style=snake_case
+class-naming-style=PascalCase
+method-naming-style=snake_case
+module-naming-style=snake_case
+const-naming-style=UPPER_CASE
+
+# Good variable names
+good-names=i,j,k,ex,Run,_,id,db,url,soup,conn,cfg
+
+# Bad variable names
+bad-names=foo,bar,baz,toto,tutu,tata
+
+# Minimum line length for functions/classes that require docstrings
+docstring-min-length=-1
+
+[DESIGN]
+# Maximum number of arguments for function / method
+max-args=7
+
+# Maximum number of attributes for a class
+max-attributes=10
+
+# Maximum number of boolean expressions in an if statement
+max-bool-expr=5
+
+# Maximum number of branch for function / method body
+max-branches=15
+
+# Maximum number of locals for function / method body
+max-locals=20
+
+# Maximum number of parents for a class
+max-parents=7
+
+# Maximum number of public methods for a class
+max-public-methods=25
+
+# Maximum number of return / yield for function / method body
+max-returns=8
+
+# Maximum number of statements in function / method body
+max-statements=60
+
+[IMPORTS]
+# Deprecated modules which should not be used
+deprecated-modules=optparse,tkinter.tix
+
+# Allow wildcard imports from modules that define __all__
+allow-wildcard-with-all=no
+
+[EXCEPTIONS]
+# Exceptions that will emit a warning when being caught
+overgeneral-exceptions=builtins.Exception
+
+[VARIABLES]
+# Tells whether unused global variables should be treated as a violation
+allow-global-unused-variables=yes
+
+# Tells whether unused variables should be treated as a violation
+# unused-variable=yes
+
+# Argument names that match this expression will be ignored
+ignored-argument-names=_.*|^ignored_|^unused_
+
+[TYPECHECK]
+# List of module names for which member attributes should not be checked
+ignored-modules=aiohttp,asyncpg,bs4,dateutil
+
+# List of classes names for which member attributes should not be checked
+ignored-classes=optparse.Values,thread._local,_thread._local
+
+# Show a hint with possible names when a member name was not found
+missing-member-hint=yes
+
+# The minimum edit distance a name should have to be considered a similar match
+missing-member-hint-distance=1
+
+# The total number of similar names that should be taken in consideration
+missing-member-max-choices=1
+
+[CLASSES]
+# List of method names used to declare (i.e. assign) instance attributes
+defining-attr-methods=__init__,__new__,setUp,__post_init__
+
+# List of member names, which should be excluded from the protected access warning
+exclude-protected=_asdict,_fields,_replace,_source,_make
+
+# List of valid names for the first argument in a class method
+valid-classmethod-first-arg=cls
+
+# List of valid names for the first argument in a metaclass class method
+valid-metaclass-classmethod-first-arg=mcs
+
+[REPORTS]
+# Set the output format
+output-format=text
+
+# Tells whether to display a full report or only the messages
+reports=no
+
+# Activate the evaluation score
+score=yes
+
+# Python expression which should return a note less than 10
+evaluation=10.0 - ((float(5 * error + warning + refactor + convention) / statement) * 10)
